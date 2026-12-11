@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Honest YouTube Time",
+  "version": "1.0.0",
+  "description": "Measures YouTube time several ways side by side, so you can see what each number actually counts.",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Honest YouTube Time"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.youtube.com/*",
+        "*://m.youtube.com/*",
+        "*://music.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

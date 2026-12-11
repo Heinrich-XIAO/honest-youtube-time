@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --bg:#fff; --fg:#111; --muted:#666; --line:#e5e5e5; --bar:#d6d6d6; --hi:#c00; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#181818; --fg:#eee; --muted:#999; --line:#333; --bar:#3a3a3a; --hi:#ff4e45; } }
+  body { margin:0; width:420px; font:13px/1.4 system-ui, sans-serif; background:var(--bg); color:var(--fg); }
+  header { padding:12px 14px 6px; display:flex; justify-content:space-between; align-items:baseline; }
+  h1 { font-size:15px; margin:0; }
+  select { font:inherit; background:var(--bg); color:var(--fg); border:1px solid var(--line); border-radius:4px; }
+  .row { padding:6px 14px; border-top:1px solid var(--line); }
+  .top { display:flex; justify-content:space-between; gap:8px; }
+  .val { font-variant-numeric:tabular-nums; font-weight:600; white-space:nowrap; }
+  .note { color:var(--muted); font-size:11px; }
+  .bar { height:4px; background:var(--bar); border-radius:2px; margin-top:4px; }
+  .row.rec .bar { background:var(--hi); }
+  .row.rec .label { font-weight:600; }
+  details { padding:8px 14px; border-top:1px solid var(--line); }
+  summary { cursor:pointer; color:var(--muted); }
+  table { width:100%; border-collapse:collapse; font-size:12px; margin-top:6px; }
+  td, th { text-align:left; padding:2px 4px; font-variant-numeric:tabular-nums; }
+  th { color:var(--muted); font-weight:500; }
+  .ev { font-family:ui-monospace, monospace; font-size:11px; max-height:220px; overflow:auto; white-space:pre; }
+  footer { padding:8px 14px 12px; display:flex; gap:8px; border-top:1px solid var(--line); }
+  button { font:inherit; background:none; color:var(--fg); border:1px solid var(--line); border-radius:4px; padding:3px 8px; cursor:pointer; }
+</style>
+</head>
+<body>
+  <header><h1>YouTube time</h1><select id="day"></select></header>
+  <div id="metrics"></div>
+  <details><summary>Last 7 days</summary><table id="week"></table></details>
+  <details><summary>Raw events (latest first)</summary><div class="ev" id="events"></div></details>
+  <footer><button id="export">Export JSON</button><button id="reset">Reset all data</button></footer>
+  <script src="metrics.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
